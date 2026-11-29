@@ -56,8 +56,8 @@ jobs:
           EC2_USER: ${{ secrets.EC2_USER }}
         run: |
           tar --exclude=.git --exclude=node_modules --exclude=.env \
-            -czf app.tar.gz .
-          scp app.tar.gz "$EC2_USER@$EC2_HOST:/tmp/sabzicart-api.tar.gz"
+            -czf /tmp/app.tar.gz -C "$GITHUB_WORKSPACE" .
+          scp /tmp/app.tar.gz "$EC2_USER@$EC2_HOST:/tmp/sabzicart-api.tar.gz"
 
       - name: Deploy application
         env:
