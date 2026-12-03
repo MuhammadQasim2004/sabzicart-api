@@ -39,7 +39,6 @@ jobs:
     steps:
       - name: Get source code
         uses: actions/checkout@v4
-
       - name: Configure SSH
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -74,7 +73,9 @@ jobs:
             mkdir -p "$APP_DIR"
 
             tar -xzf /tmp/sabzicart-api.tar.gz -C "$APP_DIR"
-
+            echo "Server.js received on EC2:"
+            sha256sum "$APP_DIR/server.js"
+            grep -n 'app.listen' "$APP_DIR/server.js"
             cd "$APP_DIR"
 
             docker build -t sabzicart-api:latest .
